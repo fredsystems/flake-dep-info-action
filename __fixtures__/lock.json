@@ -1,0 +1,42 @@
+{
+  "nodes": {
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1700000000,
+        "narHash": "sha256-aaaa",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "1234567890abcdef1234567890abcdef12345678",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "precommit-base": {
+      "locked": {
+        "lastModified": 1700000001,
+        "narHash": "sha256-bbbb",
+        "owner": "fredsystems",
+        "repo": "pre-commit-checks",
+        "rev": "fedcba0987654321fedcba0987654321fedcba09",
+        "type": "github"
+      },
+      "original": {
+        "owner": "fredsystems",
+        "repo": "pre-commit-checks",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2",
+        "precommit-base": "precommit-base"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
