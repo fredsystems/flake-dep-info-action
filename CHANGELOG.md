@@ -1,3 +1,5 @@
+Release notes for later versions are published on the [GitHub Releases page](https://github.com/fredsystems/flake-dep-info-action/releases).
+
 ## [2.0.13](https://github.com/cpcloud/flake-dep-info-action/compare/v2.0.12...v2.0.13) (2024-11-12)
 
 ### Bug Fixes

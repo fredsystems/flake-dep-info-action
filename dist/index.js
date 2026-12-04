@@ -28229,9 +28229,8 @@ module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("util");
 /******/ }
 /******/ 
 /************************************************************************/
-/******/ /* webpack/runtime/compat */
-/******/ 
-/******/ if (typeof __nccwpck_require__ !== 'undefined') __nccwpck_require__.ab = new URL('.', import.meta.url).pathname.slice(import.meta.url.match(/^file:\/\/\/\w:/) ? 1 : 0, -1) + "/";
+/******/ /* webpack/runtime/asset-relocator-loader */
+/******/ if (typeof __nccwpck_require__ !== 'undefined') __nccwpck_require__.ab = decodeURIComponent(new URL('.', import.meta.url).pathname).slice(import.meta.url.match(/^file:\/\/\/\w:/) ? 1 : 0, -1) + "/";
 /******/ 
 /************************************************************************/
 var __webpack_exports__ = {};
@@ -31181,25 +31180,37 @@ function getIDToken(aud) {
  */
 
 //# sourceMappingURL=core.js.map
+;// CONCATENATED MODULE: ./lib/lock.js
+function resolveDep(lock, input, shortRevLength) {
+    const inputs = lock.nodes.root.inputs;
+    const rawName = inputs !== undefined ? inputs[input] : input;
+    const dep = lock.nodes[rawName].locked;
+    return {
+        owner: dep.owner,
+        repo: dep.repo,
+        rev: dep.rev,
+        shortRev: dep.rev.slice(0, shortRevLength),
+    };
+}
+//# sourceMappingURL=lock.js.map
 ;// CONCATENATED MODULE: ./lib/main.js
 
 
-(async function () {
+
+(async () => {
     try {
         const input = getInput("input", { required: true });
         const lockfile = getInput("lockfile", { required: true });
         const shortRevLength = JSON.parse(getInput("short-rev-length", { required: true }));
         const fileContents = external_fs_namespaceObject.readFileSync(lockfile, { encoding: "utf8" });
         const lock = JSON.parse(fileContents);
-        const inputs = lock.nodes.root.inputs;
-        const rawName = inputs !== undefined ? inputs[input] : input;
-        const dep = lock.nodes[rawName].locked;
+        const dep = resolveDep(lock, input, shortRevLength);
         // see https://github.com/actions/toolkit/issues/777
         // for why each call prints a newline
         setOutput("owner", dep.owner);
         setOutput("repo", dep.repo);
         setOutput("rev", dep.rev);
-        setOutput("short-rev", dep.rev.slice(0, shortRevLength));
+        setOutput("short-rev", dep.shortRev);
     }
     catch (error) {
         setFailed(`Action failed with error: ${error}`);
